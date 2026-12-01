@@ -57,3 +57,11 @@ Static site, no build step. On Netlify: import this repository, leave the build 
 Progress is saved on each device first, so the app works offline. Sign in on the Today tab with your email (a sign-in link is sent by Supabase) and your weeks sync across phone and laptop: every change is uploaded, and the app pulls the latest data when it opens or comes back into view. The database (Supabase project `becoming-app`) only lets each account read and write its own rows.
 
 © 2026 Nkwetakem Tabo Bruno. All rights reserved.
+
+## Monthly report
+
+The Week tab has a Monthly report card: pick a month and download a one-page report (an HTML file you can open anywhere, or print to PDF). It shows consistency, days you showed up, perfect days and streaks, each habit against its target, a day-by-day calendar, month and weekly goals, the abstain record, each week's score with your wins and strategy, and what you studied in Becoming. During the first week of each month, Today shows a banner to download last month's report.
+
+## Today's selection: YouTube only
+
+Becoming sessions are watched on YouTube, so Today's selection never shows websites. Every chip opens a YouTube search; podcasts, institutions and (for Biographies) books are searched on YouTube too. The full source lists, websites included, stay in the Becoming tab and the brochure.

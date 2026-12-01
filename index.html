@@ -506,6 +506,18 @@ tr.abrow .score.hit { color: #DDE0DA; }
 .hrow .hl { font-family: var(--f-head); font-weight: 600; font-size: 13px; }
 .hrow .hp { font-family: var(--f-head); font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
 .hrow.cur { border-color: var(--lime); }
+.reprow { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.reprow select { background: var(--panel-2); color: var(--fg); border: 1px solid var(--line); border-radius: 30px; padding: 9px 14px; font: inherit; font-size: 13px; }
+.repbtn { border: 0; background: var(--lime); color: var(--lime-ink); border-radius: 30px; padding: 9px 16px; font-size: 13px; font-weight: 700; letter-spacing: .3px; }
+.repbtn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); font-weight: 600; }
+.repsum { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+.repsum div { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.repsum b { display: block; font-family: var(--f-display); font-size: 28px; line-height: 1; color: var(--lime); font-weight: 400; }
+.repsum span { font-size: 11.5px; color: var(--muted); }
+.repready { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--panel); border: 1px solid var(--lime); border-radius: 18px; padding: 14px 16px; }
+.repready b { font-family: var(--f-head); font-weight: 600; }
+.repready p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+.repready .x { background: transparent; border: 0; color: var(--muted); font-size: 18px; padding: 4px 8px; }
 .empty { font-size: 13px; color: var(--muted); }
 
 footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--muted); padding-top: 4px; }
@@ -560,6 +572,10 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
     <div class="bar daybar" role="progressbar" aria-label="Today's progress" aria-valuemin="0" aria-valuemax="100" id="dayBarRole"><i id="dayBar"></i></div>
     <div class="next" id="nextUp"></div>
     <div class="tlist" id="tlist"></div>
+  </section>
+  <section class="repready" id="repReady" hidden>
+    <div><b id="repReadyT">Your monthly report is ready</b><p>See how consistent you were, your goals and your wins.</p></div>
+    <div class="reprow"><button class="repbtn" id="repReadyGo">Download report</button><button class="x" id="repReadyX" aria-label="Hide">×</button></div>
   </section>
   <button class="weekmini" data-view="tracker">
     <span><span class="eyebrow">This week</span><b id="miniPct">0%</b></span>
@@ -630,6 +646,17 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
   <section class="card notes">
     <div class="note"><label for="wins">Key wins &amp; major milestones this week</label><textarea id="wins" placeholder="What went well this week?"></textarea></div>
     <div class="note"><label for="strategy">One strategy to test / adjust next week</label><textarea id="strategy" placeholder="One change to try next week"></textarea></div>
+  </section>
+
+  <section class="card" id="repCard">
+    <h3>MONTHLY REPORT</h3>
+    <p class="quote" style="margin:4px 0 12px">Every month is summed up automatically: consistency, streaks, goals, wins and what you studied.</p>
+    <div class="reprow">
+      <select id="repMonth" aria-label="Month"></select>
+      <button class="repbtn" id="repDl">Download report</button>
+      <button class="repbtn ghost" id="repPrint">Print / save as PDF</button>
+    </div>
+    <div class="repsum" id="repSum"></div>
   </section>
 
   <section class="card">
@@ -742,7 +769,7 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
      The step is worked out from the date alone, so it is the same all day and on every
      device, and a channel added to a list joins the rotation automatically. */
   const ROT_START = new Date(2026, 10, 9);   // the Monday the rotation counts from
-  const NOT_CHANNELS = ["Practice", "Music", "Book", "Expert"];
+  const NOT_CHANNELS = ["Practice", "Music", "Book", "Expert", "Website", "Primary Source", "Series"];   // Today's selection is watched on YouTube only
   const GENRES = [
     { g: "Classical", s: "Baroque, Romantic, orchestral" },
     { g: "Jazz", s: "cool, smooth, piano, soft vocal" },
@@ -772,7 +799,7 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
     const sec = BP.find(b => b.l === L), n = occurrence(L, date);
     if (!sec || n < 0) return null;
     const series = sec.g.find(g => g.f === "Series");
-    if (series) {
+    if (series && L === "G") {
       if (date >= SERIES_FROM && series.items.length) {
         const it = series.items[0];
         return { sec, ch: [{ f: "Series", name: it.split(" — ")[0], it }], music: null, watching: true };
@@ -781,9 +808,8 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
     }
     return { sec, ch: pickTwo(channelPool(sec), n), music: L === "C" ? pickTwo(GENRES, n) : null };
   }
-  const chLink = (c) => c.f === "Series" ? `<span class="selch">${esc(c.name)}<small>Now watching · one series until it's finished</small></span>` : c.f === "YouTube" || c.f === "Institution"
-    ? `<a class="selch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.name)}" target="_blank" rel="noopener">${esc(c.name)}<span aria-hidden="true">↗</span></a>`
-    : `<span class="selch">${esc(c.name)}<small>${esc(c.f)}</small></span>`;
+  const chLink = (c) => c.f === "Series" || !c.it ? `<span class="selch">${esc(c.name)}<small>${c.it ? "Now watching · one series until it's finished" : esc(c.f)}</small></span>`
+    : `<a class="selch" href="https://www.youtube.com/results?search_query=${encodeURIComponent(c.name + (c.f === "Book" ? " biography" : ""))}" target="_blank" rel="noopener">${esc(c.name)}${c.f === "YouTube" ? "" : `<small>${esc(c.f)} · on YouTube</small>`}<span aria-hidden="true">↗</span></a>`;
   function selectionHTML(P, name) {
     return `<div class="tsel">${name ? `<div class="tsel-sec"><b>${P.sec.l}</b>${esc(name)}</div>` : ""}<div class="tsel-row">${P.ch.map(chLink).join("")}</div>`
       + (P.music ? `<div class="tsel-music">Music: ${P.music.map(m => `<b>${m.g}</b> <span>(${m.s})</span>`).join(" · ")}</div>` : "") + `</div>`;
@@ -1102,6 +1128,7 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
 
     if (!$("goalVeil").hidden && goalMode === "view") paintGoalModal();
 
+    paintReports();
     // history
     const ids = Object.keys(weeks).filter(id => id !== currentWeekId() && hasData(weeks[id])).sort().reverse();
     const hist = $("hist");
@@ -1119,6 +1146,154 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
     }
   }
 
+
+  /* ---------- monthly report ---------- */
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const ymOf = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1);
+  const ymLabel = (ym) => MONTHS[+ym.slice(5) - 1] + " " + ym.slice(0, 4);
+  const DAILY = HABITS.filter(h => h.k !== "abst");
+  function reportMonths() {
+    const set = new Set([ymOf(new Date())]);
+    Object.keys(weeks).forEach(id => { if (!hasData(weeks[id])) return; const m = fromIso(id); for (let i = 0; i < 7; i++) set.add(ymOf(addDays(m, i))); });
+    return [...set].filter(ym => monthStats(ym).active > 0 || ym === ymOf(new Date())).sort().reverse();
+  }
+  function monthStats(ym) {
+    const y = +ym.slice(0, 4), mo = +ym.slice(5) - 1, today = new Date();
+    const last = new Date(y, mo + 1, 0).getDate();
+    const isCur = ymOf(today) === ym;
+    const upto = isCur ? today.getDate() : last;
+    const days = [];
+    for (let d = 1; d <= upto; d++) {
+      const date = new Date(y, mo, d), wid = iso(mondayOf(date)), i = (date.getDay() + 6) % 7, w = weeks[wid];
+      const t = {}; DAILY.forEach(h => t[h.k] = !!(w && w.ticks[h.k][i]));
+      days.push({ date, wid, i, t, n: DAILY.filter(h => t[h.k]).length, kept: !!(w && w.ticks.abst[i]), slip: !!(w && w.slip && w.slip[i]),
+        pick: w ? (w.picks[i] || "").trim() : "", note: w && w.notes && w.notes[i] ? w.notes[i] : null, dg: w && w.dg ? w.dg[i] : null });
+    }
+    const per = DAILY.map(h => {
+      const done = days.filter(d => d.t[h.k]).length, target = Math.max(1, Math.round(days.length * h.t / 7));
+      let run = 0, best = 0; days.forEach(d => { run = d.t[h.k] ? run + 1 : 0; best = Math.max(best, run); });
+      return { k: h.k, n: h.k === "become" ? "Becoming" : h.n, done, target, pct: Math.min(100, Math.round(done / target * 100)), best };
+    });
+    const got = per.reduce((a, p) => a + Math.min(p.done, p.target), 0), tot = per.reduce((a, p) => a + p.target, 0);
+    let run = 0, bestFull = 0; days.forEach(d => { run = d.n === DAILY.length ? run + 1 : 0; bestFull = Math.max(bestFull, run); });
+    let kr = 0, bestKept = 0; days.forEach(d => { kr = d.kept ? kr + 1 : 0; bestKept = Math.max(bestKept, kr); });
+    const wids = [...new Set(days.map(d => d.wid))];
+    const mgWeek = Object.keys(weeks).find(id => weeks[id].mg && weeks[id].mg.m === ym);
+    const dgAll = days.flatMap(d => (d.dg || []).filter(g => g && g.t && g.t.trim()));
+    return {
+      ym, days, per, upto, last, isCur, pct: tot ? Math.round(got / tot * 100) : 0,
+      active: days.filter(d => d.n > 0).length, perfect: days.filter(d => d.n === DAILY.length).length, bestFull,
+      ticks: days.reduce((a, d) => a + d.n, 0),
+      kept: days.filter(d => d.kept).length, slipped: days.filter(d => d.slip).length, bestKept,
+      weeks: wids.map(id => ({ id, w: weeks[id], s: weeks[id] ? scoreWeek(weeks[id]) : { pct: 0 } })),
+      mg: mgWeek ? weeks[mgWeek].mg.list.filter(g => g.t.trim()) : [],
+      dgSet: dgAll.length, dgDone: dgAll.filter(g => g.d).length,
+      picks: days.filter(d => d.pick).map(d => ({ date: d.date, pick: d.pick })),
+      notes: days.filter(d => d.note && (d.note.h || "").replace(/<[^>]*>/g, "").trim()).length
+    };
+  }
+  function reportHTML(ym) {
+    const M = monthStats(ym), name = ymLabel(ym);
+    const sorted = [...M.per].sort((a, b) => b.pct - a.pct), bestH = sorted[0], weakH = sorted[sorted.length - 1];
+    const heat = M.days.map(d => `<div class="hd" style="background:${d.n === 0 ? "#ECEBE6" : `rgba(150,190,20,${0.18 + 0.82 * d.n / DAILY.length})`}" title="${fmt(d.date)}: ${d.n}/${DAILY.length}"><span>${d.date.getDate()}</span></div>`).join("");
+    const lead = (new Date(+ym.slice(0, 4), +ym.slice(5) - 1, 1).getDay() + 6) % 7;
+    const strip = (t) => esc(String(t || "").replace(/<br\s*\/?>/gi, "\n").replace(/<[^>]*>/g, " ").replace(/&nbsp;/g, " ").trim());
+    const goalLi = (g) => `<li class="${g.d ? "ok" : ""}">${g.d ? "✓" : "○"} ${esc(g.t)}</li>`;
+    const verdict = M.pct >= 85 ? "An excellent month. Protect the rhythm." : M.pct >= 70 ? "A solid month. Close the gap on your weakest habit." : M.pct >= 50 ? "Half the work got done. Never miss twice next month." : "A rebuilding month. Start small and stack wins.";
+    const weekRows = M.weeks.map(x => { const m = fromIso(x.id), w = x.w;
+      const wins = w && w.wins && w.wins.trim() ? `<div class="q"><b>Wins:</b> ${strip(w.wins)}</div>` : "";
+      const strat = w && w.strategy && w.strategy.trim() ? `<div class="q"><b>Strategy:</b> ${strip(w.strategy)}</div>` : "";
+      const wg = w && goalsSet(w.wg) ? `<ul class="gl">${w.wg.filter(g => g.t.trim()).map(goalLi).join("")}</ul>` : "";
+      return `<div class="wk"><div class="wkh"><span>${fmt(m)} – ${fmt(addDays(m, 6))}</span><span class="wbar"><i style="width:${x.s.pct}%"></i></span><b>${x.s.pct}%</b></div>${wg}${wins}${strat}</div>`; }).join("");
+    return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Becoming · ${name} report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,Arial,sans-serif;background:#EDECE7;color:#141513;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pg{max-width:820px;margin:0 auto;padding:36px 28px 48px}
+.hero{background:#121311;color:#F2F2EC;border-radius:20px;padding:28px 28px 24px;position:relative;overflow:hidden}
+.k{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#9A9E95;font-weight:700}
+h1{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:64px;line-height:.9;margin-top:8px}h1 em{font-style:normal;color:#C8F031}
+.big{position:absolute;right:26px;top:22px;text-align:right}.big b{display:block;font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:84px;line-height:.85;color:#C8F031}.big span{font-size:11px;color:#9A9E95}
+.verdict{margin-top:14px;font-size:13.5px;color:#D3D4CC;max-width:52ch}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.tile{background:#fff;border-radius:14px;padding:14px}.tile b{display:block;font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:38px;line-height:.9;color:#8FB31A}.tile span{font-size:11.5px;color:#55574F}
+h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:30px;margin:26px 0 10px;letter-spacing:.5px}
+.card{background:#fff;border-radius:14px;padding:16px 18px}
+.hrow{display:grid;grid-template-columns:120px 1fr 96px 110px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #EEE;font-size:13px}.hrow:first-child{border-top:0}
+.bar{height:9px;background:#ECEBE6;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#A6CF22;border-radius:9px}
+.hrow .n{font-weight:600}.hrow .c{font-variant-numeric:tabular-nums;color:#55574F;text-align:right}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.cal .dh{font-size:10px;font-weight:700;color:#8A8C83;text-align:center;letter-spacing:1px}
+.hd{aspect-ratio:1.6;border-radius:7px;display:flex;align-items:flex-start;justify-content:flex-end;padding:4px 6px}.hd span{font-size:10px;font-weight:600;color:#33352E}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gl{list-style:none;margin-top:8px}.gl li{font-size:13px;padding:4px 0;color:#55574F}.gl li.ok{color:#141513;font-weight:600}
+.wk{padding:12px 0;border-top:1px solid #EEE}.wk:first-child{border-top:0;padding-top:0}.wkh{display:grid;grid-template-columns:140px 1fr 46px;gap:12px;align-items:center;font-size:13px;font-weight:600}
+.wbar{height:8px;background:#ECEBE6;border-radius:8px;overflow:hidden}.wbar i{display:block;height:100%;background:#A6CF22}.wkh b{text-align:right}
+.q{font-size:12.5px;color:#44463F;margin-top:6px;line-height:1.5;white-space:pre-line}
+.pk{font-size:12.5px;padding:5px 0;border-top:1px solid #F0F0F0;display:grid;grid-template-columns:70px 1fr;gap:10px}.pk:first-child{border-top:0}.pk span{color:#8A8C83}
+.foot{margin-top:28px;font-size:10px;letter-spacing:2.5px;color:#8A8C83;text-transform:uppercase;display:flex;justify-content:space-between}
+.empty{font-size:12.5px;color:#8A8C83}
+@media(max-width:600px){h1{font-size:46px}.big{position:static;text-align:left;margin-top:12px}.tiles{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.hrow{grid-template-columns:90px 1fr 60px}.hrow .s{display:none}}
+@media print{body{background:#fff}.pg{padding:18px}.card,.tile{border:1px solid #E4E3DD}.np{display:none}}
+</style></head><body><div class="pg">
+<div class="hero"><div class="k">Becoming · Monthly report${M.isCur ? " · so far (" + M.upto + " of " + M.last + " days)" : ""}</div><h1>${MONTHS[+ym.slice(5) - 1].toUpperCase()}<br><em>${ym.slice(0, 4)}.</em></h1>
+<div class="big"><b>${M.pct}%</b><span>consistency</span></div><p class="verdict">${verdict}</p></div>
+<div class="tiles">
+<div class="tile"><b>${M.active}/${M.days.length}</b><span>days you showed up</span></div>
+<div class="tile"><b>${M.perfect}</b><span>perfect days (all ${DAILY.length} habits)</span></div>
+<div class="tile"><b>${M.bestFull}</b><span>longest perfect streak</span></div>
+<div class="tile"><b>${M.ticks}</b><span>habits completed</span></div></div>
+<h2>HABIT BY HABIT</h2><div class="card">${M.per.map(p => `<div class="hrow"><span class="n">${esc(p.n)}</span><span class="bar"><i style="width:${p.pct}%"></i></span><span class="c">${p.done} / ${p.target} days</span><span class="c s">best ${p.best} in a row</span></div>`).join("")}
+<p class="q" style="margin-top:10px"><b>Strongest:</b> ${esc(bestH.n)} (${bestH.pct}%) · <b>Needs work:</b> ${esc(weakH.n)} (${weakH.pct}%)</p></div>
+<h2>THE MONTH, DAY BY DAY</h2><div class="card"><div class="cal">${["MON","TUE","WED","THU","FRI","SAT","SUN"].map(x => `<div class="dh">${x}</div>`).join("")}${"<div></div>".repeat(lead)}${heat}</div><p class="q" style="margin-top:10px">Darker green means more habits done that day.</p></div>
+<div class="two">
+<div><h2>GOALS</h2><div class="card"><div class="k" style="color:#8A8C83">Month goals</div>${M.mg.length ? `<ul class="gl">${M.mg.map(goalLi).join("")}</ul>` : `<p class="empty" style="margin-top:6px">No month goals were set.</p>`}
+<div class="k" style="color:#8A8C83;margin-top:12px">Daily goals</div><p class="q">${M.dgSet ? `${M.dgDone} of ${M.dgSet} done` : "None set"}</p></div></div>
+<div><h2>ABSTAIN</h2><div class="card"><div class="tiles" style="grid-template-columns:1fr 1fr 1fr;margin:0"><div><b style="font-family:'Bebas Neue',Impact;font-size:34px;color:#8FB31A;display:block">${M.kept}</b><span class="q">days kept</span></div><div><b style="font-family:'Bebas Neue',Impact;font-size:34px;color:#D2493D;display:block">${M.slipped}</b><span class="q">slips</span></div><div><b style="font-family:'Bebas Neue',Impact;font-size:34px;color:#141513;display:block">${M.bestKept}</b><span class="q">best run</span></div></div></div></div>
+</div>
+<h2>WEEK BY WEEK</h2><div class="card">${weekRows || '<p class="empty">No weeks recorded.</p>'}</div>
+<h2>WHAT YOU STUDIED · BECOMING</h2><div class="card">${M.picks.length ? M.picks.map(x => `<div class="pk"><span>${fmt(x.date)}</span>${esc(x.pick)}</div>`).join("") : '<p class="empty">No picks were written down this month.</p>'}</div>
+<p class="q" style="margin-top:14px">${M.notes} daily reflection${M.notes === 1 ? "" : "s"} written this month.</p>
+<div class="foot"><span>Becoming tracker</span><span>Generated ${fmt(new Date())} ${new Date().getFullYear()}</span></div>
+<p class="np" style="margin-top:18px"><button onclick="window.print()" style="border:0;background:#C8F031;padding:10px 18px;border-radius:30px;font-weight:700">Print / save as PDF</button></p>
+</div></body></html>`;
+  }
+  function downloadReport(ym) {
+    const html = reportHTML(ym);
+    try {
+      const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+      const a = document.createElement("a"); a.href = url; a.download = "Becoming-report-" + ym + ".html";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    } catch (e) { const w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); } }
+  }
+  function printReport(ym) {
+    const w = window.open("", "_blank");
+    if (!w) { downloadReport(ym); return; }
+    w.document.write(reportHTML(ym)); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 500);
+  }
+  const REP_SEEN = "becoming-report-hidden";
+  function paintReports() {
+    const sel = $("repMonth"); if (!sel) return;
+    const months = reportMonths(), cur = sel.value;
+    const opts = months.map(ym => `<option value="${ym}">${ymLabel(ym)}${ym === ymOf(new Date()) ? " (so far)" : ""}</option>`).join("");
+    if (sel.dataset.opts !== opts) {
+      sel.innerHTML = opts; sel.dataset.opts = opts;
+      // until you pick a month yourself, show last month during the first week, then the current month
+      sel.value = sel.dataset.user && months.includes(cur) ? cur : (months[1] && new Date().getDate() <= 7 ? months[1] : months[0]);
+    }
+    const M = monthStats(sel.value || months[0]);
+    $("repSum").innerHTML = `<div><b>${M.pct}%</b><span>consistency</span></div><div><b>${M.active}/${M.days.length}</b><span>days you showed up</span></div><div><b>${M.perfect}</b><span>perfect days</span></div><div><b>${M.bestFull}</b><span>longest perfect streak</span></div>`;
+    // the "report ready" banner: first 7 days of a month, for last month, until hidden
+    const prev = ymOf(new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1));
+    let hidden = ""; try { hidden = localStorage.getItem(REP_SEEN) || ""; } catch (e) {}
+    const show = new Date().getDate() <= 7 && hidden !== prev && monthStats(prev).active > 0;
+    $("repReady").hidden = !show;
+    if (show) { $("repReadyT").textContent = `Your ${ymLabel(prev)} report is ready`; $("repReady").dataset.ym = prev; }
+  }
+  $("repMonth").addEventListener("change", () => { $("repMonth").dataset.user = "1"; paintReports(); });
+  $("repDl").addEventListener("click", () => downloadReport($("repMonth").value));
+  $("repPrint").addEventListener("click", () => printReport($("repMonth").value));
+  $("repReadyGo").addEventListener("click", () => downloadReport($("repReady").dataset.ym));
+  $("repReadyX").addEventListener("click", () => { try { localStorage.setItem(REP_SEEN, $("repReady").dataset.ym); } catch (e) {} $("repReady").hidden = true; });
 
   /* ---------- today's note ---------- */
   const NOTE_TITLE = "What should I have done today to make it perfect?";
@@ -1183,7 +1358,6 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
   /* ---------- goals ---------- */
   // Month goals live in the week that contains the 1st of the month; week goals and today's steps live in the current week.
   const GOAL_AUTO = "becoming-goals-auto";
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   let goalAuto = false, goalMode = "view", goalReminder = false;
   try { goalAuto = localStorage.getItem(GOAL_AUTO) === "on"; } catch (e) {}
   const monthKey = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1);

@@ -782,8 +782,10 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
     const wk = Math.round((mondayOf(date) - ROT_START) / 864e5 / 7);
     return wk * days.length + days.filter(d => d < di).length;
   }
+  // Already watched: stays in the Becoming lists and brochure, but no longer comes up in Today's selection.
+  const WATCHED = ["How the Economic Machine Works"];
   function channelPool(sec) {
-    const take = (skip) => sec.g.filter(g => !skip.includes(g.f)).flatMap(g => g.items.map(it => ({ f: g.f, name: it.split(" — ")[0], it })));
+    const take = (skip) => sec.g.filter(g => !skip.includes(g.f)).flatMap(g => g.items.map(it => ({ f: g.f, name: it.split(" — ")[0], it }))).filter(c => !WATCHED.includes(c.name));
     const pool = take(NOT_CHANNELS);
     return pool.length >= 2 ? pool : take(["Practice", "Music"]);
   }

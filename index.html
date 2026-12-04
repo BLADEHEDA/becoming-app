@@ -752,9 +752,9 @@ footer b { letter-spacing: 1.6px; font-size: 11px; }
   const THEMES = [
     { t: "People & Lives",  s: "F Exceptional People · K Biographies" },
     { t: "Design & World",  s: "A Architecture · B Travel & World" },
-    { t: "Style & World",   s: "H Dressing & Presentation · B Travel & World" },
+    { t: "Travel & World",  s: "B Travel & World" },
     { t: "History & Money", s: "E History · L Money & Stewardship" },
-    { t: "Art & Craft",     s: "C Art & High Culture · D Craftsmanship" },
+    { t: "Art & Culture",   s: "C Art & High Culture" },
     { t: "Series",   s: "G Series" },
     { t: "Speech & Presence", s: "I Speech, Manners & Presence" }
   ];
@@ -1864,7 +1864,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
       const blk = (n, t, list) => `<div class="ablk"><h4><span>${n}</span>${t}</h4><ul>${list.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`;
       const days = themeDaysFor(sec.l);
       html += `<section class="bpsec" id="sec-${sec.l}" data-rail="${sec.l}">
-        <div class="bphead"><div class="bigl">${sec.l}</div><div style="min-width:0"><div class="kick">Section ${sec.l} · ${esc(sec.w)}</div><h2>${esc(sec.t).toUpperCase()}</h2><p class="purpose">${esc(sec.p)}</p>${days.length ? `<div class="days">On your tracker: <b>${days.join(", ")}</b></div>` : ""}</div></div>
+        <div class="bphead"><div class="bigl">${sec.l}</div><div style="min-width:0"><div class="kick">Section ${sec.l} · ${esc(sec.w)}</div><h2>${esc(sec.t).toUpperCase()}</h2><p class="purpose">${esc(sec.p)}</p>${days.length ? `<div class="days">On your tracker: <b>${days.join(", ")}</b></div>` : `<div class="days">Reference: open it when you have a budget to spend. It is not on the daily tracker.</div>`}</div></div>
         ${P ? `<div class="tsel-wrap inbp"><div class="tsel-h">Today's selection</div>${selectionHTML(P, false)}</div>` : ""}
         <div class="fgroups">${groups}</div>
         <details class="act"><summary>Action step</summary><div class="agrid">${blk("01", "Expose", a.expose)}${blk("02", "Reflect", a.reflect)}${blk("03", "Repeat", a.repeat)}${blk("04", "Environment &amp; People", a.env)}</div></details>

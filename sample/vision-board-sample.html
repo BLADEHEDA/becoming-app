@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Board · Bruno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0F100F;--panel:#1A1C1A;--line:#2E322D;--fg:#F4F4EE;--muted:#9A9E95;--lime:#C8F031;
+--f-display:"Bebas Neue","Oswald",Impact,sans-serif;--f-head:"Oswald","Arial Narrow",sans-serif;--f-body:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--fg);font-family:var(--f-body)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.vb{position:fixed;inset:0;background:var(--ink);overflow-y:auto;z-index:50;animation:fade .5s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.vb-in{max-width:1180px;margin:0 auto;padding:22px 16px 110px}
+.vb-x{position:fixed;top:14px;right:14px;z-index:3;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(15,16,15,.8);color:var(--fg);font-size:22px;cursor:pointer}
+
+.top{padding:18px 4px 22px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.top small{font-family:var(--f-head);color:var(--lime);font-size:13px;letter-spacing:.5px}
+.top h1{font-family:var(--f-display);font-weight:400;font-size:clamp(46px,9vw,92px);line-height:.92;margin:6px 0 10px}
+.top p{margin:0;color:var(--muted);max-width:620px;font-size:15px;line-height:1.5}
+
+.ch{display:flex;align-items:baseline;gap:12px;margin:30px 4px 12px}
+.ch b{font-family:var(--f-display);font-weight:400;font-size:30px;letter-spacing:.5px}
+.ch span{color:var(--muted);font-size:14px}
+
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;grid-auto-flow:dense;gap:10px}
+.t{position:relative;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.t.w{grid-column:span 2}.t.h{grid-row:span 2}
+.t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform 6s ease}
+.t:hover img{transform:scale(1.08)}
+.t .cap{position:absolute;left:0;right:0;bottom:0;padding:40px 14px 13px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.t .cap i{display:block;font-style:normal;font-family:var(--f-head);font-weight:600;font-size:12px;color:var(--lime);margin-bottom:3px}
+.t .cap q{quotes:none;display:block;font-size:15px;line-height:1.35;font-weight:500}
+
+.word{display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.word.lime{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.word .big{font-family:var(--f-display);font-size:clamp(40px,6vw,64px);line-height:.9}
+.word .sub{font-family:var(--f-head);font-size:15px;margin-top:6px}
+.word.lime .sub{color:#2a3009}
+.word p{margin:0;font-size:16px;line-height:1.45}
+
+.mantra{margin:34px 4px 0;padding:26px 22px;border:1px solid var(--line);border-radius:14px;text-align:center}
+.mantra div{font-family:var(--f-display);font-size:clamp(28px,4.4vw,44px);line-height:1.02}
+.mantra div em{font-style:normal;color:var(--lime)}
+
+.enter{position:fixed;left:0;right:0;bottom:0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--ink) 40%);display:flex;justify-content:center}
+.enter button{min-height:50px;padding:0 30px;border-radius:999px;border:0;background:var(--lime);color:var(--ink);font-family:var(--f-head);font-weight:600;font-size:16px;cursor:pointer}
+.credit{color:var(--muted);font-size:12px;margin:22px 4px 0}
+
+@media(max-width:760px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:8px}
+ .t .cap q{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="vb" role="dialog" aria-label="Vision board">
+<button class="vb-x" aria-label="Close" onclick="go()">×</button>
+<div class="vb-in">
+
+<header class="top">
+  <small>BRUNO · THE LIFE I AM BUILDING</small>
+  <h1>See it.<br>Feel it.<br>Walk into it.</h1>
+  <p>Look at each picture for a few seconds and feel yourself already there. This is not a wish list. It is the place you are going, and today's work is the road to it.</p>
+</header>
+
+<div class="ch"><b>Money</b><span>The number is fixed. The date is not.</span></div>
+<div class="grid">
+  <div class="t w word lime"><div class="big">1,000,000 FCFA</div><div class="sub">I earn it every month.</div></div>
+  <div class="t w"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lobby_hall_with_couches_and_chandelier_at_The_Fullerton_Bay_Hotel_Singapore.jpg?width=1000" alt="Hotel lobby with chandelier" loading="lazy">
+    <div class="cap"><i>High-quality clients</i><q>I serve clients who are willing, able and ready to do business with me.</q></div></div>
+</div>
+
+<div class="ch"><b>Business</b><span>One source of value. Many streams of income.</span></div>
+<div class="grid">
+  <div class="t w h"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aerial_View,_Zone_B,_Canton_Fair_Complex_20230701-C.jpg?width=1200" alt="Canton Fair complex from the air" loading="lazy">
+    <div class="cap"><i>Canton Fair · Guangzhou</i><q>I walk the halls of the biggest trade fair in the world and meet my suppliers face to face.</q></div></div>
+  <div class="t w"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lagos_skyline_with_marina.jpg?width=1000" alt="Lagos skyline" loading="lazy">
+    <div class="cap"><i>Across Africa</i><q>My business changes lives in Douala, Lagos, Accra and beyond.</q></div></div>
+  <div class="t word"><p>I own a global business that runs without me.</p></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ni_nziza_kigali_city.jpg?width=800" alt="Kigali city" loading="lazy">
+    <div class="cap"><i>Kigali</i><q>Millions of lives.</q></div></div>
+</div>
+
+<div class="ch"><b>Freedom</b><span>Time, money and location: I live and travel wherever I choose.</span></div>
+<div class="grid">
+  <div class="t w h"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Canton_Tower_at_night_Guangzhou_2024_dllu.jpg?width=1200" alt="Canton Tower at night" loading="lazy">
+    <div class="cap"><i>2027 · First trip abroad</i><q>I land in Guangzhou. The city lights up and I belong here.</q></div></div>
+  <div class="t w"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Emirates_Airbus_A380-861_A6-EER_MUC_2015_01.jpg?width=1000" alt="Airbus A380 taking off" loading="lazy">
+    <div class="cap"><i>Wheels up</i><q>I fly calm, rested and on my own schedule.</q></div></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dubai_Skyline_mit_Burj_Khalifa_(cropped).jpg?width=800" alt="Dubai skyline" loading="lazy">
+    <div class="cap"><i>Dubai</i></div></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Eiffel_Tower_and_Pont_Alexandre_III_at_night.jpg?width=800" alt="Eiffel Tower at night" loading="lazy">
+    <div class="cap"><i>Paris</i></div></div>
+  <div class="t w"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Table_Mountain_from_Waterfront_(2).jpg?width=1000" alt="Table Mountain from Cape Town waterfront" loading="lazy">
+    <div class="cap"><i>Cape Town</i><q>Dinner on the waterfront, Table Mountain behind me.</q></div></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Singapore_Marina_Bay_Dusk_2018-02-27.jpg?width=800" alt="Singapore Marina Bay at dusk" loading="lazy">
+    <div class="cap"><i>Singapore</i></div></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg?width=800" alt="Victoria Falls" loading="lazy">
+    <div class="cap"><i>Victoria Falls</i></div></div>
+</div>
+
+<div class="ch"><b>The man</b><span>Eloquent, sophisticated, well-read, well-connected.</span></div>
+<div class="grid">
+  <div class="t w h"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg?width=1200" alt="The Long Room library, Trinity College Dublin" loading="lazy">
+    <div class="cap"><i>Well-read</i><q>Books built my mind. When I speak, rooms listen.</q></div></div>
+  <div class="t w"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Villa_Ephrussi_de_Rothschild_BW_2011-06-10_11-42-29a.jpg?width=1000" alt="Villa with gardens" loading="lazy">
+    <div class="cap"><i>Home</i><q>I live in a home designed with taste: light, order, space.</q></div></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Louvre_Museum_Wikimedia_Commons.jpg?width=800" alt="The Louvre" loading="lazy">
+    <div class="cap"><i>The Louvre</i></div></div>
+  <div class="t"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Self-winding_wristwatch_(transparent_backside).jpg?width=800" alt="Mechanical watch movement" loading="lazy">
+    <div class="cap"><i>My time is mine</i></div></div>
+</div>
+
+<div class="mantra"><div>The world is full of money.<br>Some of it has my name on it.<br><em>All I have to do is collect it.</em></div></div>
+
+<p class="credit">Photos: Wikimedia Commons, under Creative Commons licences.</p>
+</div>
+<div class="enter"><button onclick="go()">I'm ready · Go to today</button></div>
+</div>
+<script>
+function go(){document.querySelector('.vb').style.display='none';}
+</script>
+</body>
+</html>

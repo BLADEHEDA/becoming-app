@@ -545,7 +545,7 @@ body.vblock { overflow: hidden; }
 .vbch span { color: var(--muted); font-size: 14px; }
 .vbgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 190px; grid-auto-flow: dense; gap: 10px; }
 .vbt { position: relative; border-radius: 14px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
-.vbt.w { grid-column: span 2; } .vbt.h { grid-row: span 2; }
+.vbt.w { grid-column: span 2; } .vbt.h { grid-row: span 2; } .vbt.hh { grid-row: span 3; }
 .vbt img { color: transparent; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 6s ease; }
 .vbt:hover img { transform: scale(1.08); }
 .vbcap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 13px; background: linear-gradient(transparent, rgba(0,0,0,.82)); }
@@ -1528,7 +1528,8 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
       { img: "Cataratas_Victoria,_Zambia-Zimbabue,_2018-07-27,_DD_05.jpg", alt: "Victoria Falls", label: "Victoria Falls" }
     ] },
     { ch: "The man", sub: "Eloquent, sophisticated, well-read, well-connected.", tiles: [
-      { w: 1, h: 1, img: "Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg", alt: "The Long Room library, Trinity College Dublin", label: "Well-read", text: "Books built my mind. When I speak, rooms listen." },
+      { w: 1, hh: 1, src: "vision/me-executive.jpg", pos: "50% 22%", alt: "Bruno in a tailored three-piece suit in his library", label: "This is me", text: "Composed, well-read and well-connected. When I speak, rooms listen." },
+      { w: 1, img: "Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg", alt: "The Long Room library, Trinity College Dublin", label: "Well-read", text: "Books built my mind." },
       { w: 1, img: "Villa_Ephrussi_de_Rothschild_BW_2011-06-10_11-42-29a.jpg", alt: "Villa with gardens", label: "Home", text: "I live in a home designed with taste: light, order, space." },
       { img: "Louvre_Museum_Wikimedia_Commons.jpg", alt: "The Louvre", label: "The Louvre" },
       { img: "Self-winding_wristwatch_(transparent_backside).jpg", alt: "Mechanical watch movement", label: "My time is mine" }
@@ -1536,10 +1537,10 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
   ];
   function visionHTML() {
     const tile = (t) => {
-      const cls = "vbt" + (t.w ? " w" : "") + (t.h ? " h" : "");
+      const cls = "vbt" + (t.w ? " w" : "") + (t.h ? " h" : "") + (t.hh ? " hh" : "");
       if (t.word) return '<div class="' + cls + ' vbword' + (t.lime ? " lime" : "") + '">' +
         (t.big ? '<div class="big">' + esc(t.big) + '</div><div class="sub">' + esc(t.text) + '</div>' : '<p>' + esc(t.text) + '</p>') + '</div>';
-      return '<div class="' + cls + '"><img src="' + VB_IMG(t.img, t.w ? 1200 : 800) + '" alt="' + esc(t.alt) + '" loading="lazy">' +
+      return '<div class="' + cls + '"><img src="' + (t.src ? t.src : VB_IMG(t.img, t.w ? 1200 : 800)) + '" alt="' + esc(t.alt) + '" loading="lazy"' + (t.pos ? ' style="object-position:' + t.pos + '"' : '') + '>' +
         '<div class="vbcap"><i>' + esc(t.label) + '</i>' + (t.text ? '<q>' + esc(t.text) + '</q>' : '') + '</div></div>';
     };
     return '<header class="vbtop"><small>BRUNO · THE LIFE I AM BUILDING</small><h1>See it.<br>Feel it.<br>Walk into it.</h1>' +

@@ -1,8 +1,8 @@
 // Offline support for Becoming Daily Tracker.
 // Pages: always try the internet first (so updates show at once), saved copy when offline.
 // Fonts and icons: saved copy first.
-const CACHE = "becoming-tracker-v3";
-const FILES = ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
+const CACHE = "becoming-tracker-v4";
+const FILES = ["./", "index.html", "vision/me-executive.jpg", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
   "fonts/bebas-neue-latin-400-normal.woff2", "fonts/oswald-latin-500-normal.woff2",
   "fonts/oswald-latin-600-normal.woff2", "fonts/oswald-latin-700-normal.woff2"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

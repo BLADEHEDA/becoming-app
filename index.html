@@ -835,7 +835,7 @@ body.vblock { overflow: hidden; }
   function channelPool(sec) {
     const take = (skip) => sec.g.filter(g => !skip.includes(g.f)).flatMap(g => g.items.map(it => ({ f: g.f, name: it.split(" — ")[0], it }))).filter(c => !WATCHED.includes(c.name) && !READING.includes(c.name));
     const pool = take(NOT_CHANNELS);
-    return pool.length >= 2 ? pool : take(["Practice", "Music"]);
+    return pool.length >= 2 ? pool : take(["Practice", "Music", "Book", "Audiobook"]);   // books are never a daily pick: Bruno keeps his own reading list
   }
   function pickTwo(list, n) {
     const L = list.length, at = (k) => list[((k % L) + L) % L];

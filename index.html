@@ -926,8 +926,8 @@ body.vblock { overflow: hidden; }
     const mod = (x, l) => ((x % l) + l) % l;
     if (n === "03") {
       const [topic, aud] = SPEECH_TOPICS[mod(occ, SPEECH_TOPICS.length)];
-      if (di === 6) return { res: KEYNOTERS[mod(wk, KEYNOTERS.length)], ex: `Keynote, no slides, 8–10 minutes: “${topic}”. Audience: ${aud}. First watch a few minutes of ${KEYNOTERS[mod(wk, KEYNOTERS.length)]}. Then speak: one story, one idea, one call to action. Record it.` };
-      return { res: "Alex Hormozi", ex: `Presentation with 5–8 slides on the TV, 15–20 minutes: “${topic}”. Audience: ${aud}. First watch a few minutes of Hormozi teaching on a screen. Teach one framework, slides as prompts, never read them. End with an offer. Record it.` };
+      if (di === 6) return { res: KEYNOTERS[mod(wk, KEYNOTERS.length)], short: `“${topic}”, for ${aud}. No slides, 8–10 min. Record it.`, ex: `Keynote, no slides, 8–10 minutes: “${topic}”. Audience: ${aud}. First watch a few minutes of ${KEYNOTERS[mod(wk, KEYNOTERS.length)]}. Then speak: one story, one idea, one call to action. Record it.` };
+      return { res: "Alex Hormozi", short: `“${topic}”, for ${aud}. Slides on the TV, 15–20 min. Record it.`, ex: `Presentation with 5–8 slides on the TV, 15–20 minutes: “${topic}”. Audience: ${aud}. First watch a few minutes of Hormozi teaching on a screen. Teach one framework, slides as prompts, never read them. End with an offer. Record it.` };
     }
     const ei = mod(occ, k.ex.length);
     // paired skills keep each exercise with its own resource; the others also shift the resource each week
@@ -1197,7 +1197,7 @@ body.vblock { overflow: hidden; }
       // Only the two public speaking days carry a practice drill; the other days show just today's selling tasks.
       const sd = DOING_DAYS[ti], speak = sd.n === "03", sdr = speak ? drillFor("03", new Date()) : null;
       $("tsub-sell").innerHTML = (speak ? `<em>${sd.t}</em><div class="seclinks">${dLink({ n: "03", t: esc(sdr.res) })}</div>` : "")
-        + `<div class="tasks">${speak ? taskLine("Speech", esc(sdr.ex)) : ""}${TT.sell.map(t => taskLine("Today", t)).join("")}</div>`;
+        + (speak ? `<div class="tasks">${taskLine("Speech", esc(sdr.short))}</div>` : "");
       $("tsub-create").querySelector(".tasks").insertAdjacentHTML("beforeend", taskLine("Today", TT.create));
       $("tsub-aff").innerHTML = "";
 

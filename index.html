@@ -1070,7 +1070,7 @@ body.vblock { overflow: hidden; }
         } else if (hb.k === "create") {
           cells += `<td data-day="${i}">${createLink(i)}<button class="cb" data-k="${hb.k}" data-i="${i}" aria-pressed="false" aria-label="${hb.n}, ${DAY_FULL[i]}">${CHECK}</button></td>`;
         } else if (hb.k === "sell") {
-          cells += `<td data-day="${i}"><div class="theme">Drill</div><div class="secs">${dLink(DOING_DAYS[i])}</div><button class="cb" data-k="${hb.k}" data-i="${i}" aria-pressed="false" aria-label="${hb.n}, ${DAY_FULL[i]}">${CHECK}</button></td>`;
+          cells += `<td data-day="${i}">${DOING_DAYS[i].n === "03" ? `<div class="theme">Speech</div><div class="secs">${dLink({ n: "03", t: DOING_DAYS[i].t.split(" · ")[1] })}</div>` : ""}<button class="cb" data-k="${hb.k}" data-i="${i}" aria-pressed="false" aria-label="${hb.n}, ${DAY_FULL[i]}">${CHECK}</button></td>`;
         } else if (hb.k === "become") {
           cells += `<td data-day="${i}"><div class="theme">${THEMES[i].t}</div><div class="secs">${secLinks(THEMES[i].s)}</div><button class="cb" data-k="${hb.k}" data-i="${i}" aria-pressed="false" aria-label="${hb.n}, ${DAY_FULL[i]}">${CHECK}</button><input class="pick" id="pick-${i}" data-pick="${i}" placeholder="What I watched" aria-label="Becoming pick for ${DAY_FULL[i]}"></td>`;
         } else {
@@ -1187,16 +1187,16 @@ body.vblock { overflow: hidden; }
       const dp = due ? Math.round(done / due * 100) : 0;
       $("dayBar").style.width = dp + "%";
       $("dayBarRole").setAttribute("aria-valuenow", dp);
-      const cShoot = CREATE_DAYS[ti] === "shoot", cNum = cShoot ? "01" : "02", cd = drillFor(cNum, new Date());
+      const cShoot = CREATE_DAYS[ti] === "shoot";
       $("tsub-create").innerHTML = (cShoot ? `<em>Content Creation</em> · shoot day` : `<em>Copywriting</em> · writing day`)
-        + `<div class="seclinks">${dLink({ n: cNum, t: esc(cd.res) })}</div>`
-        + `<div class="tasks">${taskLine("Drill", esc(cd.ex))}</div>`;
+        + `<div class="tasks"></div>`;
       const TT = todayTasks(new Date());
-      const sd = DOING_DAYS[ti], sdr = drillFor(sd.n, new Date());
-      $("tsub-sell").innerHTML = `<em>${sd.t}</em> · drill first, then sell<div class="seclinks">${dLink({ n: sd.n, t: esc(sdr.res) })}</div>`
-        + `<div class="tasks">${taskLine("Drill", esc(sdr.ex))}${TT.sell.map(t => taskLine("Today", t)).join("")}</div>`;
+      // Only the two public speaking days carry a practice drill; the other days show just today's selling tasks.
+      const sd = DOING_DAYS[ti], speak = sd.n === "03", sdr = speak ? drillFor("03", new Date()) : null;
+      $("tsub-sell").innerHTML = (speak ? `<em>${sd.t}</em><div class="seclinks">${dLink({ n: "03", t: esc(sdr.res) })}</div>` : "")
+        + `<div class="tasks">${speak ? taskLine("Speech", esc(sdr.ex)) : ""}${TT.sell.map(t => taskLine("Today", t)).join("")}</div>`;
       $("tsub-create").querySelector(".tasks").insertAdjacentHTML("beforeend", taskLine("Today", TT.create));
-      $("tsub-aff").innerHTML = `<div class="tasks">${taskLine("Today", "Rewrite the goal card 5–10 times, read the dream, visualise it.")}</div><div class="aff-card">${esc(GOAL_CARD)}</div>`;
+      $("tsub-aff").innerHTML = "";
 
       $("tsub-become").innerHTML = `<em>${THEMES[ti].t}</em><div class="seclinks">${secLinks(THEMES[ti].s)}</div>${todaySelection()}`;
       setVal($("tpick"), w.picks[ti]);

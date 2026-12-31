@@ -540,6 +540,9 @@ body.vblock { overflow: hidden; }
 .vbtop small { font-family: var(--f-head); color: var(--lime); font-size: 13px; letter-spacing: .6px; }
 .vbtop h1 { font-family: var(--f-display); font-weight: 400; font-size: clamp(46px, 9vw, 92px); line-height: .92; margin: 6px 0 10px; }
 .vbtop p { margin: 0; color: var(--muted); max-width: 620px; font-size: 15px; line-height: 1.5; }
+.vbgoal { margin: 22px 0 4px; background: var(--build); color: #fff; border-radius: 14px; padding: 22px 22px 20px; }
+.vbgoal small { display: block; font-family: var(--f-head); font-weight: 600; font-size: 12px; letter-spacing: .8px; color: var(--ink); margin-bottom: 8px; }
+.vbgoal p { margin: 0; font-family: var(--f-display); font-size: clamp(26px, 5.2vw, 44px); line-height: 1.02; text-transform: uppercase; }
 .vbch { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; margin: 30px 4px 12px; }
 .vbch b { font-family: var(--f-display); font-weight: 400; font-size: 30px; letter-spacing: .5px; }
 .vbch span { color: var(--muted); font-size: 14px; }
@@ -1580,6 +1583,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     };
     return '<header class="vbtop"><small>BRUNO · THE LIFE I AM BUILDING</small><h1>See it.<br>Feel it.<br>Walk into it.</h1>' +
       '<p>Look at each picture for a few seconds and feel yourself already there. This is not a wish list. It is the place you are going, and today\'s work is the road to it.</p></header>' +
+      '<div class="vbgoal"><small>MY GOAL CARD · READ IT ALOUD</small><p>' + esc(GOAL_CARD) + '</p></div>' +
       VISION.map(c => '<div class="vbch"><b>' + esc(c.ch) + '</b><span>' + esc(c.sub) + '</span></div><div class="vbgrid">' + c.tiles.map(tile).join("") + '</div>').join("") +
       '<div class="vbmantra">The world is full of money.<br>Some of it has my name on it.<br><em>All I have to do is collect it.</em></div>' +
       '<p class="vbcredit">Photos: Wikimedia Commons, under Creative Commons licences.</p>';

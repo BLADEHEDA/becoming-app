@@ -1198,7 +1198,8 @@ body.vblock { overflow: hidden; }
       const sd = DOING_DAYS[ti], speak = sd.n === "03", sdr = speak ? drillFor("03", new Date()) : null;
       $("tsub-sell").innerHTML = (speak ? `<em>${sd.t}</em><div class="seclinks">${dLink({ n: "03", t: esc(sdr.res) })}</div>` : "")
         + (speak ? `<div class="tasks">${taskLine("Speech", esc(sdr.short))}</div>` : "");
-      $("tsub-create").querySelector(".tasks").insertAdjacentHTML("beforeend", taskLine("Today", TT.create));
+      // Create carries one line only: on the eve of a shoot day, prepare the scripts so the studio day doesn't start blank.
+      if (CREATE_DAYS[(ti + 1) % 7] === "shoot") $("tsub-create").querySelector(".tasks").insertAdjacentHTML("beforeend", taskLine("Prep", "Tomorrow is a shoot day: write the hooks and scripts you'll shoot."));
       $("tsub-aff").innerHTML = "";
 
       $("tsub-become").innerHTML = `<em>${THEMES[ti].t}</em><div class="seclinks">${secLinks(THEMES[ti].s)}</div>${todaySelection()}`;

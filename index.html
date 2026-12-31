@@ -910,7 +910,7 @@ body.vblock { overflow: hidden; }
     ["Import Smart: avoiding the five costly mistakes new importers make", "new importers at a trade training"],
     ["Wealth Is Built in Boring Ways", "young professionals at a personal finance evening"]
   ];
-  const CREATE_DAYS = ["shoot", "copy", "shoot", "copy", "copy", "shoot", "copy"];
+  const CREATE_DAYS = ["copy", "copy", "copy", "copy", "copy", "shoot", "copy"];   // one studio day a week (Saturday): everything is shot at once
   const createLink = (i) => CREATE_DAYS[i] === "shoot"
     ? `<span class="shoot">Shoot</span><div class="secs"><button class="seclink" data-dsec="d01"><b>01</b>Content</button></div>`
     : `<span class="copyday">Copywriting</span><div class="secs"><button class="seclink" data-dsec="d02"><b>02</b>Copywriting</button></div>`;
@@ -1199,7 +1199,7 @@ body.vblock { overflow: hidden; }
       $("tsub-sell").innerHTML = (speak ? `<em>${sd.t}</em><div class="seclinks">${dLink({ n: "03", t: esc(sdr.res) })}</div>` : "")
         + (speak ? `<div class="tasks">${taskLine("Speech", esc(sdr.short))}</div>` : "");
       // Create carries one line only: on the eve of a shoot day, prepare the scripts so the studio day doesn't start blank.
-      if (CREATE_DAYS[(ti + 1) % 7] === "shoot") $("tsub-create").querySelector(".tasks").insertAdjacentHTML("beforeend", taskLine("Prep", "Tomorrow is a shoot day: write the hooks and scripts you'll shoot."));
+      if (CREATE_DAYS[(ti + 1) % 7] === "shoot") $("tsub-create").querySelector(".tasks").insertAdjacentHTML("beforeend", taskLine("Prep", "Tomorrow is shoot day: write the hooks and scripts for about 10 videos. One topic can be freestyled 3 ways."));
       $("tsub-aff").innerHTML = "";
 
       $("tsub-become").innerHTML = `<em>${THEMES[ti].t}</em><div class="seclinks">${secLinks(THEMES[ti].s)}</div>${todaySelection()}`;

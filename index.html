@@ -369,6 +369,24 @@ td.off .cb { opacity: .45; }
 .goalbtn { display: inline-flex; align-items: center; gap: 6px; }
 .goalbtn.on { border-color: var(--lime); color: var(--lime); }
 .goalveil { align-items: center; }
+.wipesheet { max-width: 460px; gap: 12px; padding: 22px; border-color: rgba(229, 83, 75, .45); }
+.wipehead { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: 40px; line-height: .95; letter-spacing: .5px; color: var(--miss); }
+.wipelead { margin: 0; font-size: 14px; color: var(--fg); line-height: 1.5; }
+.wipelead b { color: var(--fg); }
+.wipelead .warn { display: block; margin-top: 8px; color: var(--miss); font-size: 13px; }
+.wipelist { margin: 0; padding: 12px 14px 12px 32px; background: var(--ink); border: 1px solid var(--line); border-radius: 14px; font-size: 13px; color: var(--muted); }
+.wipelist li { margin: 3px 0; }
+.wipetip { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid var(--lime); border-radius: 14px; font-size: 13px; color: var(--fg); }
+.wipetip button { border: 0; background: var(--lime); color: var(--lime-ink); border-radius: 30px; padding: 8px 14px; font-family: var(--f-head); font-weight: 600; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; }
+.wipelabel { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.wipelabel b { color: var(--fg); letter-spacing: 1px; }
+.wipeinput { background: var(--ink); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); padding: 12px 14px; font: inherit; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; }
+.wipeinput:focus { outline: none; border-color: var(--miss); }
+.wipebtns { display: flex; gap: 8px; margin-top: 4px; }
+.wipebtns button { flex: 1; border-radius: 30px; padding: 12px 14px; font-family: var(--f-head); font-weight: 600; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
+.wipebtns .ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.wipebtns .danger { background: var(--miss); color: #fff; border: 1px solid var(--miss); }
+.wipebtns .danger:disabled { opacity: .35; }
 .goalsheet { max-width: 520px; max-height: 100%; overflow-y: auto; gap: 14px; }
 .gbody { display: flex; flex-direction: column; gap: 12px; }
 .gsec { border: 1px solid var(--line); border-radius: 16px; padding: 14px; background: var(--ink); }
@@ -759,6 +777,19 @@ body.vblock { overflow: hidden; }
       </div>
       <div class="gbody" id="goalBody"></div>
       <label class="gauto" id="goalAutoRow" for="goalAuto"><input type="checkbox" id="goalAuto"><span class="sw" aria-hidden="true"></span><span>Show my goals every time I open the app</span></label>
+    </div>
+  </div>
+
+  <div class="noteveil goalveil" id="wipeVeil" hidden>
+    <div class="notesheet wipesheet" role="alertdialog" aria-modal="true" aria-labelledby="wipeHead" aria-describedby="wipeLead">
+      <span class="eyebrow">Start fresh</span>
+      <h2 class="wipehead" id="wipeHead">DELETE ALL DATA?</h2>
+      <p class="wipelead" id="wipeLead"></p>
+      <ul class="wipelist"><li>Every habit tick and streak</li><li>Daily reflections and Becoming notes</li><li>Daily, weekly and month goals</li><li>Weekly wins and strategy</li></ul>
+      <div class="wipetip"><span>Keep a record first: your All time report as a PDF.</span><button type="button" id="wipeReport">Download PDF</button></div>
+      <label class="wipelabel" for="wipeInput">Type <b>DELETE</b> to confirm</label>
+      <input id="wipeInput" class="wipeinput" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="DELETE">
+      <div class="wipebtns"><button type="button" id="wipeCancel" class="ghost">Keep my data</button><button type="button" id="wipeGo" class="danger" disabled>Delete everything</button></div>
     </div>
   </div>
 
@@ -1431,7 +1462,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
   let pdfBusy = false;
   async function savePDF(html, name) {
     if (pdfBusy) return; pdfBusy = true;
-    const btns = ["repDl", "repReadyGo"].map($).filter(Boolean), labels = btns.map(b => b.textContent);
+    const btns = ["repDl", "repReadyGo", "wipeReport"].map($).filter(Boolean), labels = btns.map(b => b.textContent);
     btns.forEach(b => { b.disabled = true; b.textContent = "Preparing PDF…"; });
     repMsg("");
     const fr = document.createElement("iframe");
@@ -2113,13 +2144,26 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     setInterval(() => { if (document.visibilityState === "visible") pullAll(); }, 30000);
   }
   function wipeMsg(t, err) { const el = $("wipeMsg"); el.textContent = t || ""; el.classList.toggle("err", !!err); }
-  async function wipeAll() {
+  function openWipe() {
     const cloud = !!(sb && sbUser);
-    let warn = "This deletes ALL your tracker data: every tick, note, goal and win" + (cloud ? ", on this device and in your synced account (" + (sbUser.email || "your account") + ")" : ", on this device") + ". It cannot be undone.";
-    if (sb && !sbUser) warn += "\n\nYou are logged out, so your synced account will NOT be cleared. Log in first if you want that cleared too.";
-    const typed = window.prompt(warn + "\n\nDownload an All time report first.\n\nType DELETE to confirm.");
-    if (typed == null) return;
-    if (typed.trim().toUpperCase() !== "DELETE") { wipeMsg("Nothing was deleted. Type DELETE exactly to confirm.", true); return; }
+    $("wipeLead").innerHTML = "This permanently deletes your tracker data " + (cloud ? "on this device and in your synced account <b>" + esc(sbUser.email || "") + "</b>." : "on this device.") + " It cannot be undone." +
+      (sb && !sbUser ? '<span class="warn">You are logged out, so your synced account will not be cleared. Log in first to clear it too.</span>' : "");
+    $("wipeInput").value = ""; $("wipeGo").disabled = true;
+    $("wipeVeil").hidden = false;
+    setTimeout(() => $("wipeCancel").focus(), 50);
+  }
+  function closeWipe() { $("wipeVeil").hidden = true; }
+  $("wipeInput").addEventListener("input", () => { $("wipeGo").disabled = $("wipeInput").value.trim().toUpperCase() !== "DELETE"; });
+  $("wipeInput").addEventListener("keydown", (ev) => { if (ev.key === "Enter" && !$("wipeGo").disabled) wipeAll(); });
+  $("wipeCancel").addEventListener("click", closeWipe);
+  $("wipeGo").addEventListener("click", () => wipeAll());
+  $("wipeReport").addEventListener("click", () => savePDF(rangeHTML([...reportMonths()].reverse(), true), "all-time"));
+  $("wipeVeil").addEventListener("click", (ev) => { if (ev.target === $("wipeVeil")) closeWipe(); });
+  document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !$("wipeVeil").hidden) closeWipe(); });
+  async function wipeAll() {
+    if ($("wipeInput").value.trim().toUpperCase() !== "DELETE") return;
+    const cloud = !!(sb && sbUser);
+    closeWipe();
     const at = Date.now();
     $("wipeBtn").disabled = true; wipeMsg("Deleting…");
     try {
@@ -2146,7 +2190,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     } catch (e) { wipeMsg("Something went wrong: " + (e && e.message || e) + ". Check your connection and try again.", true); }
     finally { $("wipeBtn").disabled = false; }
   }
-  $("wipeBtn").addEventListener("click", wipeAll);
+  $("wipeBtn").addEventListener("click", openWipe);
   const LS_KEY = "becoming-tracker-weeks";
   function useLocal(note) {
     storageNote = note;

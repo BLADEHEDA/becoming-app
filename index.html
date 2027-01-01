@@ -306,6 +306,10 @@ details.act[open] summary::after { content: "–"; }
 .aimtarget .big { font-family: var(--f-display); font-size: clamp(54px, 13vw, 96px); line-height: .9; margin-top: 6px; }
 .aimtarget .big small { font-size: .4em; margin-left: 6px; }
 .aimtarget p { margin: 8px 0 0; font-size: 14.5px; font-weight: 600; }
+.aimsplit { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 16px; }
+.aimsplit div { background: rgba(20, 21, 19, .1); border-radius: 14px; padding: 10px 12px; }
+.aimsplit b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1; }
+.aimsplit span { display: block; margin-top: 4px; font-size: 12.5px; font-weight: 600; line-height: 1.4; opacity: .85; }
 .aimcard { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
 .aimcard .ohead { display: flex; gap: 14px; align-items: baseline; }
 .aimcard .onum { font-family: var(--f-display); font-size: 46px; line-height: .85; color: var(--lime); }
@@ -2575,9 +2579,15 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
         <div class="aimflow"><span>BECOMING</span>→<span>DOING</span>→<span>BUILDING</span>→<span class="on">AIMING</span></div>
       </section>
       <section class="aimtarget">
-        <div class="kick">Main target</div>
-        <div class="big">7,000,000<small>FCFA</small></div>
-        <p>A relocation fund in a bank account by December 2027. Everything below exists to fill it.</p>
+        <div class="kick">Main target · Earn in 2027</div>
+        <div class="big">12,000,000<small>FCFA</small></div>
+        <p>About 1,000,000 FCFA a month. Everything below exists to earn it.</p>
+        <div class="aimsplit">
+          <div><b>7,000,000</b><span>Relocation fund · proof of funds, in a bank account by December</span></div>
+          <div><b>2,400,000</b><span>Living · rent, food, data (200,000 a month)</span></div>
+          <div><b>800,000</b><span>Documents &amp; processing · language tests, degree assessment, driving licence, bank, applications</span></div>
+          <div><b>1,800,000</b><span>Buffer · flights, first weeks abroad, surprises</span></div>
+        </div>
       </section>
       <section class="aimcard">
         <div class="ohead"><div class="onum">01</div><div><div class="kick">Objective 1</div><h2>GROW SOLIDITY ZONE</h2></div></div>

@@ -289,6 +289,52 @@ details.act[open] summary::after { content: "–"; }
 .bst-hold { background: var(--fg); color: var(--ink); }
 .bst-remove { color: var(--muted); text-decoration: line-through; box-shadow: inset 0 0 0 1px var(--line); }
 #viewBuilding .bigl { color: var(--build); }
+.aim { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+.aimhero { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 24px 22px; }
+.aimhero .kick, .aimcard .kick { font-family: var(--f-head); font-weight: 600; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); }
+.aimhero h1 { margin: 8px 0 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 9vw, 72px); line-height: .92; letter-spacing: .5px; }
+.aimhero h1 span { color: var(--lime); display: block; }
+.aimopts { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; }
+.aimopts span { border: 1px solid var(--line); border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.aimopts span.on { border-color: var(--lime); color: var(--lime); }
+.aimwhy { margin: 16px 0 0; padding: 12px 14px; border-left: 3px solid var(--lime); background: var(--ink); border-radius: 0 12px 12px 0; font-style: italic; font-size: 15px; line-height: 1.6; }
+.aimwhy b { font-style: normal; font-family: var(--f-head); letter-spacing: 1px; font-size: 11px; text-transform: uppercase; color: var(--lime); display: block; margin-bottom: 2px; }
+.aimflow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; font-family: var(--f-head); font-weight: 600; font-size: 12px; letter-spacing: 1px; color: var(--muted); }
+.aimflow .on { color: var(--lime-ink); background: var(--lime); border-radius: 20px; padding: 4px 10px; }
+.aimtarget { background: var(--lime); color: var(--lime-ink); border-radius: 22px; padding: 22px; }
+.aimtarget .kick { color: var(--lime-ink); opacity: .75; font-family: var(--f-head); font-weight: 600; font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; }
+.aimtarget .big { font-family: var(--f-display); font-size: clamp(54px, 13vw, 96px); line-height: .9; margin-top: 6px; }
+.aimtarget .big small { font-size: .4em; margin-left: 6px; }
+.aimtarget p { margin: 8px 0 0; font-size: 14.5px; font-weight: 600; }
+.aimcard { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
+.aimcard .ohead { display: flex; gap: 14px; align-items: baseline; }
+.aimcard .onum { font-family: var(--f-display); font-size: 46px; line-height: .85; color: var(--lime); }
+.aimcard h2 { margin: 2px 0 0; font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1; letter-spacing: .5px; }
+.aimcard p { margin: 10px 0 0; font-size: 14px; line-height: 1.6; color: var(--fg); }
+.aimcard .when { display: inline-block; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--lime); border: 1px solid var(--lime); border-radius: 20px; padding: 4px 10px; }
+.aimcard ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; }
+.aimcard ul li { margin: 4px 0; }
+.aimrule { margin-top: 12px; padding: 10px 12px; background: var(--ink); border: 1px solid var(--line); border-radius: 12px; font-size: 13.5px; }
+.aimrule b { color: var(--lime); }
+.aimprog { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 13px; color: var(--muted); }
+.aimprog .bar { flex: 1; height: 6px; background: var(--ink); border-radius: 6px; overflow: hidden; }
+.aimprog .bar i { display: block; height: 100%; background: var(--lime); border-radius: 6px; transition: width .3s; }
+.aimsteps { list-style: none; margin: 12px 0 0; padding: 0; }
+.aimstep { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); }
+.aimstep:first-child { border-top: 0; }
+.aimstep .ck { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--ink); color: var(--lime-ink); font-weight: 800; font-size: 14px; display: grid; place-items: center; padding: 0; }
+.aimstep.done .ck { background: var(--lime); border-color: var(--lime); }
+.aimstep .tx { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.4; word-break: break-word; }
+.aimstep.done .tx { color: var(--muted); text-decoration: line-through; }
+.aimstep .tx[contenteditable="true"] { outline: none; border-bottom: 1px dashed var(--lime); }
+.aimstep .act { flex: 0 0 auto; display: flex; gap: 4px; }
+.aimstep .act button { border: 0; background: transparent; color: var(--muted); font-size: 13px; padding: 4px 6px; border-radius: 8px; }
+.aimstep .act button:hover, .aimstep .act button:focus-visible { color: var(--fg); background: var(--panel-2); outline: none; }
+.aimadd { display: flex; gap: 8px; margin-top: 12px; }
+.aimadd input { flex: 1; min-width: 0; background: var(--ink); border: 1px solid var(--line); border-radius: 12px; color: var(--fg); padding: 11px 13px; font: inherit; font-size: 15px; }
+.aimadd input:focus { outline: none; border-color: var(--lime); }
+.aimadd button { border: 0; background: var(--lime); color: var(--lime-ink); border-radius: 30px; padding: 0 16px; font-family: var(--f-head); font-weight: 600; font-size: 13px; letter-spacing: .5px; text-transform: uppercase; }
+.aimnote { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }
 .tsel-wrap { margin-top: 10px; border: 1px solid var(--lime); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .tsel-wrap.inbp { margin: 4px 0 14px; }
 .tsel-h { font-family: var(--f-head); font-weight: 600; font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--lime); }
@@ -338,7 +384,9 @@ td.off .cb { opacity: .45; }
 .wm-go { font-family: var(--f-head); font-weight: 600; font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: var(--muted); }
 @media (max-width: 560px) {
   .tabs { order: 3; width: 100%; }
-  .tabs button { flex: 1; padding: 7px 4px; font-size: 12px; }
+  .tabs button { flex: 1 0 auto; padding: 7px 9px; font-size: 12px; }
+  .tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tabs::-webkit-scrollbar { display: none; }
 }
 .synccard { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
 .synccard[hidden] { display: none; }
@@ -608,6 +656,7 @@ body.vblock { overflow: hidden; }
       <button role="tab" id="tabBlueprint" aria-selected="false" data-view="blueprint">Becoming</button>
       <button role="tab" id="tabDoing" aria-selected="false" data-view="doing">Doing</button>
       <button role="tab" id="tabBuilding" aria-selected="false" data-view="building">Building</button>
+      <button role="tab" id="tabAiming" aria-selected="false" data-view="aiming">Aiming</button>
       <button role="tab" id="tabVision" aria-selected="false" data-view="vision">Vision</button>
     </div>
     <div class="weeknav">
@@ -757,6 +806,10 @@ body.vblock { overflow: hidden; }
       <nav class="rail" id="brail" aria-label="Jump to part"></nav>
       <div class="bpmain" id="bmain"></div>
     </div>
+  </div>
+
+  <div class="view" id="viewAiming" role="tabpanel" aria-labelledby="tabAiming" hidden>
+    <div class="aim" id="aimMain"></div>
   </div>
 
   <div class="view" id="viewVision" role="tabpanel" aria-labelledby="tabVision" hidden>
@@ -2049,7 +2102,8 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
         Object.keys(weeks).forEach(id => { if ((weeks[id]._t || 0) <= rts) { delete weeks[id]; pending.delete(id); } });
         savePending(); setResetAt(rts); changed = true;
       }
-      data = (data || []).filter(r => r.week_id !== RESET_ROW);
+      mergeAim((data || []).find(r => r.week_id === AIM_ROW));
+      data = (data || []).filter(r => r.week_id !== RESET_ROW && r.week_id !== AIM_ROW);
       (data || []).forEach(row => {
         const remote = normalize(row.data); remote._t = remote._t || Date.parse(row.updated_at) || 0;
         const local = weeks[row.week_id];
@@ -2169,9 +2223,9 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     try {
       if (cloud) {
         if (!navigator.onLine) { wipeMsg("You're offline. Connect to the internet so your account can be cleared too, then try again.", true); return; }
-        const del = await sb.from("weeks").delete().eq("user_id", sbUser.id).neq("week_id", RESET_ROW);
+        const del = await sb.from("weeks").delete().eq("user_id", sbUser.id).neq("week_id", RESET_ROW).neq("week_id", AIM_ROW);
         if (del.error) { wipeMsg("Nothing was deleted. " + explain(del.error), true); return; }
-        const left = await sb.from("weeks").select("week_id").neq("week_id", RESET_ROW);
+        const left = await sb.from("weeks").select("week_id").neq("week_id", RESET_ROW).neq("week_id", AIM_ROW);
         if (!left.error && left.data && left.data.length) {
           wipeMsg("Your account didn't allow deleting. In Supabase, open SQL Editor and run: create policy \"delete own weeks\" on weeks for delete using (auth.uid() = user_id); then tap Delete all data again. Nothing was deleted.", true);
           return;
@@ -2495,6 +2549,94 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     main.querySelectorAll(".bpsec").forEach(el => obs.observe(el));
   }
 
+  // ---------- AIMING: this year's one goal ----------
+  const AIM_KEY = "becoming-aim", AIM_ROW = "_aim";
+  const AIM_DEFAULT = ["Open a bank account and run business income through it", "Degree assessment (ECA, e.g. WES)", "Reference letters from my software engineering jobs", "French test (TEF or TCF Canada)", "English test (IELTS General or CELPIP)", "Create my Express Entry profile", "Apply to designated employers in the rural and Francophone communities", "Driving licence"];
+  let aim = (() => { try { const a = JSON.parse(localStorage.getItem(AIM_KEY)); if (a && Array.isArray(a.steps)) return a; } catch (e) {} return { steps: AIM_DEFAULT.map((t, i) => ({ id: "s" + i, t, d: false })), _t: 0 }; })();
+  let aimTimer = null;
+  function aimLocal() { try { localStorage.setItem(AIM_KEY, JSON.stringify(aim)); } catch (e) {} }
+  function aimChanged() { aim._t = Date.now(); aimLocal(); paintAimSteps(); clearTimeout(aimTimer); aimTimer = setTimeout(pushAim, 800); }
+  async function pushAim() {
+    if (!sb || !sbUser || !navigator.onLine || !aim._t) return;
+    try { await sb.from("weeks").upsert([{ user_id: sbUser.id, week_id: AIM_ROW, data: aim, updated_at: new Date(aim._t).toISOString() }], { onConflict: "user_id,week_id" }); } catch (e) {}
+  }
+  function mergeAim(row) {
+    const rt = row && row.data ? +row.data._t || 0 : 0;
+    if (row && rt > (aim._t || 0) && Array.isArray(row.data.steps)) { aim = row.data; aimLocal(); paintAimSteps(); }
+    else if ((aim._t || 0) > rt) pushAim();
+  }
+  function buildAiming() {
+    $("aimMain").innerHTML = `
+      <section class="aimhero">
+        <div class="kick">Aiming · 2027 · The year's one goal</div>
+        <h1>RELOCATE <span>TO A FIRST-WORLD COUNTRY.</span></h1>
+        <div class="aimopts"><span class="on">Option 1 · Canada</span><span>Open to any other door, e.g. the US lottery</span></div>
+        <p class="aimwhy"><b>Why</b>To broaden my mind, expand my horizons, earn in foreign currency, and outgrow the limits holding me back. I have the potential; I refuse to keep acting below it.</p>
+        <div class="aimflow"><span>BECOMING</span>→<span>DOING</span>→<span>BUILDING</span>→<span class="on">AIMING</span></div>
+      </section>
+      <section class="aimtarget">
+        <div class="kick">Main target</div>
+        <div class="big">7,000,000<small>FCFA</small></div>
+        <p>A relocation fund in a bank account by December 2027. Everything below exists to fill it.</p>
+      </section>
+      <section class="aimcard">
+        <div class="ohead"><div class="onum">01</div><div><div class="kick">Objective 1</div><h2>GROW SOLIDITY ZONE</h2></div></div>
+        <p>Make more money and make it run without me. Keep doubling down on the inputs that already work: copy, scripts, launches, follow-ups. The figures live in Building.</p>
+        <span class="when">First half of each day</span>
+      </section>
+      <section class="aimcard">
+        <div class="ohead"><div class="onum">02</div><div><div class="kick">Objective 2</div><h2>A STABLE THIRD STREAM OF INCOME</h2></div></div>
+        <div class="aimrule"><b>The rule:</b> no second business that needs its own lead generation. Only converting existing leads, or delivery and execution. Legal and moral.</div>
+        <ul>
+          <li><b>Sow the seeds:</b> pitch Shopwise to my lead list, and test the startup through my friend's contacts.</li>
+          <li><b>Give them a fair test.</b> Whichever brings in real money first wins; the others pause.</li>
+          <li><b>If neither works:</b> go all in on remote work: software, virtual assistant, customer service, transcription, anything digital.</li>
+        </ul>
+        <span class="when">Second half of each day</span>
+      </section>
+      <section class="aimcard">
+        <div class="ohead"><div class="onum">03</div><div><div class="kick">Objective 3</div><h2>APPLY FOR CANADA</h2></div></div>
+        <p>Job applications to designated employers in the rural and Francophone communities, and the Express Entry file. Realistic, not optimistic: if it doesn't happen this year, I still end the year with more skills, more money and no regrets.</p>
+      </section>
+      <section class="aimcard" id="aimStepsCard">
+        <div class="ohead"><div class="onum">✓</div><div><div class="kick">Steps</div><h2>WHAT TO GET DONE</h2></div></div>
+        <div class="aimprog"><span class="bar"><i id="aimBar"></i></span><span id="aimCount"></span></div>
+        <ul class="aimsteps" id="aimSteps"></ul>
+        <form class="aimadd" id="aimAdd"><input id="aimInput" placeholder="Add a step…" maxlength="160" aria-label="New step"><button type="submit">Add</button></form>
+        <p class="aimnote">Tap a step's text to edit it. Steps sync across your devices and are kept when you use Start fresh.</p>
+      </section>`;
+    paintAimSteps();
+    $("aimAdd").addEventListener("submit", (ev) => { ev.preventDefault(); const t = $("aimInput").value.trim(); if (!t) return; aim.steps.push({ id: "s" + Date.now().toString(36), t, d: false }); $("aimInput").value = ""; aimChanged(); });
+    $("aimSteps").addEventListener("click", (ev) => {
+      const li = ev.target.closest(".aimstep"); if (!li) return; const st = aim.steps.find(x => x.id === li.dataset.id); if (!st) return;
+      const b = ev.target.closest("button[data-a]");
+      if (b && b.dataset.a === "tick") { st.d = !st.d; aimChanged(); }
+      else if (b && b.dataset.a === "del") { aim.steps = aim.steps.filter(x => x !== st); aimChanged(); }
+      else if (b && (b.dataset.a === "up" || b.dataset.a === "down")) { const i = aim.steps.indexOf(st), j = i + (b.dataset.a === "up" ? -1 : 1); if (j < 0 || j >= aim.steps.length) return; [aim.steps[i], aim.steps[j]] = [aim.steps[j], aim.steps[i]]; aimChanged(); }
+      else if (ev.target.classList.contains("tx") && ev.target.contentEditable !== "true") { const tx = ev.target; tx.contentEditable = "true"; tx.focus(); try { const r = document.createRange(); r.selectNodeContents(tx); r.collapse(false); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch (e) {} }
+    });
+    $("aimSteps").addEventListener("keydown", (ev) => { if (ev.target.classList.contains("tx") && ev.key === "Enter") { ev.preventDefault(); ev.target.blur(); } if (ev.target.classList.contains("tx") && ev.key === "Escape") { ev.target.dataset.cancel = "1"; ev.target.blur(); } });
+    $("aimSteps").addEventListener("focusout", (ev) => {
+      const tx = ev.target; if (!tx.classList || !tx.classList.contains("tx")) return;
+      const li = tx.closest(".aimstep"), st = aim.steps.find(x => x.id === li.dataset.id); tx.contentEditable = "false";
+      if (tx.dataset.cancel) { delete tx.dataset.cancel; tx.textContent = st.t; return; }
+      const t = tx.textContent.replace(/\s+/g, " ").trim();
+      if (!t) { tx.textContent = st.t; return; }
+      if (t !== st.t) { st.t = t; aimChanged(); }
+    });
+  }
+  function paintAimSteps() {
+    const ul = $("aimSteps"); if (!ul) return;
+    const n = aim.steps.length, d = aim.steps.filter(x => x.d).length;
+    $("aimBar").style.width = (n ? Math.round(d / n * 100) : 0) + "%";
+    $("aimCount").textContent = `${d} of ${n} done`;
+    ul.innerHTML = aim.steps.map((x, i) => `<li class="aimstep${x.d ? " done" : ""}" data-id="${esc(x.id)}">
+      <button class="ck" data-a="tick" aria-label="${x.d ? "Mark not done" : "Mark done"}: ${esc(x.t)}" aria-pressed="${x.d}">${x.d ? "✓" : ""}</button>
+      <span class="tx" role="textbox" aria-label="Step">${esc(x.t)}</span>
+      <span class="act">${i ? `<button data-a="up" aria-label="Move up">↑</button>` : ""}${i < n - 1 ? `<button data-a="down" aria-label="Move down">↓</button>` : ""}<button data-a="del" aria-label="Delete step">✕</button></span>
+    </li>`).join("") || `<li class="aimnote">No steps yet. Add the first one below.</li>`;
+  }
+
   let jumping = false, jumpTimer = null;
   function railFor(id) { const b = document.querySelector(`.rail [data-jump="${id}"]`); return b ? b.closest(".rail") : $("rail"); }
   function markRail(id) {
@@ -2531,8 +2673,8 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
   function setHdr() { document.documentElement.style.setProperty("--hdr", document.querySelector(".top").offsetHeight + "px"); }
   function showView(v, opts) {
     if (v === "becoming") v = "blueprint";
-    const views = { today: "viewToday", tracker: "viewTracker", blueprint: "viewBlueprint", doing: "viewDoing", building: "viewBuilding", vision: "viewVision" };
-    const tabs = { today: "tabToday", tracker: "tabTracker", blueprint: "tabBlueprint", doing: "tabDoing", building: "tabBuilding", vision: "tabVision" };
+    const views = { today: "viewToday", tracker: "viewTracker", blueprint: "viewBlueprint", doing: "viewDoing", building: "viewBuilding", aiming: "viewAiming", vision: "viewVision" };
+    const tabs = { today: "tabToday", tracker: "tabTracker", blueprint: "tabBlueprint", doing: "tabDoing", building: "tabBuilding", aiming: "tabAiming", vision: "tabVision" };
     Object.keys(views).forEach(k => { const on = k === v; $(views[k]).hidden = !on; $(tabs[k]).setAttribute("aria-selected", on ? "true" : "false"); });
     $("viewTracker").style.display = v === "tracker" ? "flex" : "none";
     $("weekBtns").style.display = v === "tracker" ? "contents" : "none";
@@ -2555,6 +2697,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     buildBlueprint();
     buildDoing();
     buildBuilding();
+    buildAiming();
     paintSoundBtn();
     paintGoalBtn();
     setHdr();
@@ -2563,6 +2706,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     if (h === "blueprint" || h === "becoming") showView("blueprint", { keepScroll: true });
     else if (h === "doing") showView("doing", { keepScroll: true });
     else if (h === "building") showView("building", { keepScroll: true });
+    else if (h === "aiming") showView("aiming", { keepScroll: true });
     else if (h === "week" || h === "tracker") showView("tracker", { keepScroll: true });
     else if (h === "vision") showView("vision", { keepScroll: true });
     else showView("today", { keepScroll: true });

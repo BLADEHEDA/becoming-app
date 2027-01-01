@@ -70,3 +70,7 @@ Under the report, **Delete all data** wipes every tick, note, goal and win after
 ## Today's selection: YouTube only
 
 Becoming sessions are watched on YouTube, so Today's selection never shows websites. Every chip opens a YouTube search; podcasts, institutions and (for Biographies) books are searched on YouTube too. The full source lists, websites included, stay in the Becoming tab and the brochure.
+
+## Aiming
+
+The Aiming tab holds this year's one goal, and Becoming, Doing and Building all point at it. For 2027: relocate to a first-world country (option 1: Canada), the why behind it, the main target (a 7,000,000 FCFA relocation fund by December), three objectives (grow Solidity Zone, a stable third stream of income, apply for Canada), and an editable Steps checklist. You can tick, edit, reorder, add and delete steps; they sync across devices (stored as the `_aim` row) and Start fresh keeps them. Change the goal each year in `buildAiming()`.

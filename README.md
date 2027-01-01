@@ -59,9 +59,13 @@ Progress is saved on each device first, so the app works offline. Sign in on the
 
 © 2026 Nkwetakem Tabo Bruno. All rights reserved.
 
-## Monthly report
+## Reports
 
-The Week tab has a Monthly report card: pick a month and download a one-page report (an HTML file you can open anywhere, or print to PDF). It shows consistency, days you showed up, perfect days and streaks, each habit against its target, a day-by-day calendar, month and weekly goals, the abstain record, each week's score with your wins and strategy, and what you studied in Becoming. During the first week of each month, Today shows a banner to download last month's report.
+The Week tab has a Reports card. Choose **One month** for the full one-page report: consistency, days you showed up, perfect days and streaks, each habit against its target, a day-by-day calendar, month and weekly goals, the abstain record, each week's score with your wins and strategy, and what you studied in Becoming. Choose **Several months** (from / to) or **All time** for the overview: consistency, month by month, habit by habit, month goals, the abstain record, and every week's wins and strategy. Reports download as an HTML file you can open anywhere or print to PDF. During the first week of each month, Today shows a banner to download last month's report.
+
+### Start fresh
+
+Under the report, **Delete all data** wipes every tick, note, goal and win after you type DELETE. When you're logged in, it also deletes your rows in Supabase and leaves a reset marker, so your other devices clear themselves on their next sync instead of uploading the old data again. If Supabase refuses the delete, the app shows the one-line SQL policy to add.
 
 ## Today's selection: YouTube only
 

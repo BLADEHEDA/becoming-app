@@ -61,7 +61,7 @@ Progress is saved on each device first, so the app works offline. Sign in on the
 
 ## Reports
 
-The Week tab has a Reports card. Choose **One month** for the full one-page report: consistency, days you showed up, perfect days and streaks, each habit against its target, a day-by-day calendar, month and weekly goals, the abstain record, each week's score with your wins and strategy, and what you studied in Becoming. Choose **Several months** (from / to) or **All time** for the overview: consistency, month by month, habit by habit, month goals, the abstain record, and every week's wins and strategy. Reports download as an HTML file you can open anywhere or print to PDF. During the first week of each month, Today shows a banner to download last month's report.
+The Week tab has a Reports card. Choose **One month** for the full one-page report: consistency, days you showed up, perfect days and streaks, each habit against its target, a day-by-day calendar, month and weekly goals, the abstain record, each week's score with your wins and strategy, and what you studied in Becoming. Choose **Several months** (from / to) or **All time** for the overview: consistency, month by month, habit by habit, month goals, the abstain record, and every week's wins and strategy. Reports download as a PDF (A4). During the first week of each month, Today shows a banner to download last month's report.
 
 ### Start fresh
 

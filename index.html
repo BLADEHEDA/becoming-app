@@ -621,7 +621,7 @@ body.vblock { overflow: hidden; }
   </section>
   <section class="repready" id="repReady" hidden>
     <div><b id="repReadyT">Your monthly report is ready</b><p>See how consistent you were, your goals and your wins.</p></div>
-    <div class="reprow"><button class="repbtn" id="repReadyGo">Download report</button><button class="x" id="repReadyX" aria-label="Hide">×</button></div>
+    <div class="reprow"><button class="repbtn" id="repReadyGo">Download PDF</button><button class="x" id="repReadyX" aria-label="Hide">×</button></div>
   </section>
   <button class="weekmini" data-view="tracker">
     <span><span class="eyebrow">This week</span><b id="miniPct">0%</b></span>
@@ -701,9 +701,10 @@ body.vblock { overflow: hidden; }
       <select id="repMode" aria-label="Report period"><option value="month">One month</option><option value="range">Several months</option><option value="all">All time</option></select>
       <select id="repMonth" aria-label="Month"></select>
       <span class="reprange" id="repRange" hidden><select id="repFrom" aria-label="From"></select><span>to</span><select id="repTo" aria-label="To"></select></span>
-      <button class="repbtn" id="repDl">Download report</button>
+      <button class="repbtn" id="repDl">Download PDF</button>
       <button class="repbtn ghost" id="repPrint">Print / save as PDF</button>
     </div>
+    <p class="syncmsg" id="repMsg"></p>
     <div class="repsum" id="repSum"></div>
     <div class="repwipe">
       <b>Start fresh</b>
@@ -1425,26 +1426,60 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
     const ym = $("repMonth").value || months[0];
     return { html: () => reportHTML(ym), name: ym, yms: [ym] };
   }
-  function saveHTML(html, name) {
+  const H2P = "https://cdn.jsdelivr.net/npm/html2pdf.js@0.10.2/dist/html2pdf.bundle.min.js";
+  function repMsg(t, err) { const el = $("repMsg"); if (!el) return; el.textContent = t || ""; el.classList.toggle("err", !!err); }
+  let pdfBusy = false;
+  async function savePDF(html, name) {
+    if (pdfBusy) return; pdfBusy = true;
+    const btns = ["repDl", "repReadyGo"].map($).filter(Boolean), labels = btns.map(b => b.textContent);
+    btns.forEach(b => { b.disabled = true; b.textContent = "Preparing PDF…"; });
+    repMsg("");
+    const fr = document.createElement("iframe");
+    fr.setAttribute("aria-hidden", "true");
+    fr.style.cssText = "position:fixed;left:-10000px;top:0;width:860px;height:1200px;border:0;visibility:hidden";
+    const pdfCss = "<style>body{background:#fff!important}.pg{padding-bottom:0!important}.foot{margin-top:18px!important}.card,.tile{border:1px solid #E4E3DD}.np{display:none!important}</style>";
+    fr.srcdoc = html.replace("</head>", pdfCss + '<script src="' + H2P + '"><\/script></head>');
     try {
-      const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-      const a = document.createElement("a"); a.href = url; a.download = "Becoming-report-" + name + ".html";
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (e) { const w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); } }
+      const loaded = new Promise((res, rej) => { fr.onload = res; setTimeout(() => rej(new Error("timeout")), 25000); });
+      document.body.appendChild(fr);
+      await loaded;
+      const w = fr.contentWindow;
+      for (let t = 0; !w.html2pdf && t < 100; t++) await new Promise(r => setTimeout(r, 100));
+      if (!w.html2pdf) throw new Error("no-lib");
+      try { await Promise.race([w.document.fonts.ready, new Promise(r => setTimeout(r, 3000))]); } catch (e) {}
+      // keep each heading with its section when the pair fits on one page; drop the on-screen print button
+      const D = w.document, pg = D.querySelector(".pg");
+      D.querySelectorAll(".np, .foot").forEach(n => n.remove());
+      [...pg.querySelectorAll(":scope > h2")].forEach(h => {
+        const next = h.nextElementSibling; if (!next) return;
+        const box = D.createElement("div"); box.className = "keep";
+        h.before(box); box.append(h, next);
+        if (box.getBoundingClientRect().height > 1050) { box.before(h, next); box.remove(); }
+      });
+      const opts = w.JSON.parse(JSON.stringify({
+        margin: [8, 6, 8, 6],
+        image: { type: "jpeg", quality: 0.95 },
+        html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff", windowWidth: 860 },
+        jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+        pagebreak: { mode: ["css", "legacy"], avoid: [".keep", ".hero", ".tiles", ".hrow", ".wk", ".pk", "h2", ".cal", ".two", ".gl li"] }
+      })); // built inside the frame: the library rejects arrays made in another window
+      const blob = await w.html2pdf().set(opts).from(w.document.querySelector(".pg")).outputPdf("blob");
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "Becoming-report-" + name + ".pdf";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 10000);
+    } catch (e) {
+      repMsg("Couldn't create the PDF. Check your internet connection and try again.", true);
+    } finally {
+      fr.remove(); pdfBusy = false;
+      btns.forEach((b, n) => { b.disabled = false; b.textContent = labels[n]; });
+    }
   }
   function printHTML(html, name) {
     const w = window.open("", "_blank");
-    if (!w) { saveHTML(html, name); return; }
+    if (!w) { savePDF(html, name); return; }
     w.document.write(html); w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch (e) {} }, 500);
   }
-  function downloadReport(ym) {
-    const html = reportHTML(ym);
-    try {
-      const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
-      const a = document.createElement("a"); a.href = url; a.download = "Becoming-report-" + ym + ".html";
-      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    } catch (e) { const w = window.open("", "_blank"); if (w) { w.document.write(html); w.document.close(); } }
-  }
+  function downloadReport(ym) { savePDF(reportHTML(ym), ym); }
   function printReport(ym) {
     const w = window.open("", "_blank");
     if (!w) { downloadReport(ym); return; }
@@ -1480,7 +1515,7 @@ h2{font-family:"Bebas Neue",Oswald,Impact,sans-serif;font-weight:400;font-size:3
   }
   $("repMonth").addEventListener("change", () => { $("repMonth").dataset.user = "1"; paintReports(); });
   ["repMode", "repFrom", "repTo"].forEach(id => $(id).addEventListener("change", () => { $(id).dataset.user = "1"; paintReports(); }));
-  $("repDl").addEventListener("click", () => { const r = selectedReport(); saveHTML(r.html(), r.name); });
+  $("repDl").addEventListener("click", () => { const r = selectedReport(); savePDF(r.html(), r.name); });
   $("repPrint").addEventListener("click", () => { const r = selectedReport(); printHTML(r.html(), r.name); });
   $("repReadyGo").addEventListener("click", () => downloadReport($("repReady").dataset.ym));
   $("repReadyX").addEventListener("click", () => { try { localStorage.setItem(REP_SEEN, $("repReady").dataset.ym); } catch (e) {} $("repReady").hidden = true; });
